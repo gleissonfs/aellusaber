@@ -1,34 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aellu — site institucional
 
-## Getting Started
+Site institucional da Aellu (Saúde e Saber), escola de formação continuada para
+psicólogos. Construído com Next.js 16 (App Router), TypeScript e Tailwind CSS
+4, com exportação estática para Cloudflare Pages.
 
-First, run the development server:
+## Comandos
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # gera o site estático em out/
+npm run typecheck  # verifica os tipos
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Para visualizar a versão de produção localmente:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+python3 -m http.server 4173 -d out
+```
 
-## Learn More
+## Estrutura
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/                    # páginas (App Router) e metadados
+  cursos/[slug]/        # páginas de curso geradas a partir do conteúdo
+  sitemap.ts            # sitemap.xml
+  robots.ts             # robots.txt
+  globals.css           # tokens do Tailwind (@theme) e estilos base
+components/             # componentes reutilizáveis (sem bibliotecas externas)
+content/                # conteúdo editável: cursos, professores, site, FAQ
+lib/                    # utilitários e JSON-LD
+public/                 # _headers (Cloudflare), og.png
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Conteúdo demonstrativo
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+O site está com `demo: true` em `content/site.ts`. Nesse modo:
 
-## Deploy on Vercel
+- todas as páginas recebem `noindex`;
+- `robots.txt` bloqueia rastreadores;
+- o rodapé exibe o aviso de conteúdo demonstrativo.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Antes da publicação oficial, revise os itens abaixo e altere `demo` para
+`false`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Checklist de substituição
+
+- [ ] `content/site.ts`: nome legal, CNPJ, e-mail, endereço, horário e redes sociais.
+- [ ] `content/site.ts`: número de WhatsApp (ver observação abaixo).
+- [ ] `content/cursos.ts`: títulos, cargas horárias, módulos, datas, investimento e certificação dos dois cursos.
+- [ ] `content/professores.ts`: nomes, titulações, CRP, áreas e biografias reais.
+- [ ] `content/depoimentos.ts`: substituir depoimentos fictícios por reais, com autorização.
+- [ ] `content/faq.ts`: revisar respostas e linguagem regulatória.
+- [ ] `app/privacidade/page.tsx`: validar a política com responsável jurídico.
+- [ ] `public/og.png`: atualizar a imagem de compartilhamento, se necessário.
+- [ ] Remover o aviso de demonstração do rodapé (automático ao definir `demo: false`).
+- [ ] Confirmar a designação correta dos cursos (especialização, extensão etc.) e não prometer reconhecimento não comprovado.
+
+### Atenção ao WhatsApp
+
+O número atual é `553732150139` (`(37) 3215-0139`), no formato de telefone
+fixo. Se o atendimento for por celular, o número provavelmente precisa do
+dígito `9`: `5537932150139`. Atualize em `content/site.ts`.
+
+## Deploy na Cloudflare Pages
+
+1. Suba o repositório para GitHub/GitLab.
+2. No painel da Cloudflare, crie um projeto em **Workers & Pages → Pages** e
+   conecte o repositório.
+3. Configuração de build:
+   - Framework preset: **Next.js (Static HTML Export)**
+   - Build command: `npm run build`
+   - Build output directory: `out`
+   - Node.js version: `22`
+4. O primeiro deploy sai em `https://<projeto>.pages.dev`.
+5. Antes de apontar o domínio, valide o site no preview.
+
+### Migração do domínio (somente no lançamento)
+
+O domínio `aellusaber.com.br` está hoje na Hostinger, com **e-mail ativo**
+(MX `mx1/mx2.hostinger.com`, SPF da Hostinger). Não troque os nameservers sem
+antes copiar os registros para a Cloudflare:
+
+- MX (`mx1.hostinger.com`, `mx2.hostinger.com`)
+- SPF (`v=spf1 include:_spf.mail.hostinger.com ~all`)
+- DKIM e DMARC (obter no painel da Hostinger)
+- Demais registros TXT/CNAME existentes
+
+Depois de copiar os registros, troque os nameservers para a Cloudflare,
+adicione `aellusaber.com.br` como domínio customizado do projeto Pages e
+configure o redirecionamento de `www` para o apex.
+
+## Design
+
+- Paleta: ameixa (`plum`), areia (`sand`), terracota e sálvia.
+- Tipografia: Fraunces (títulos) e Inter (texto), auto-hospedadas via
+  `next/font`.
+- Componentes próprios, ícones em SVG inline. Sem UI kit ou biblioteca de
+  animação.
+
+## Observações técnicas
+
+- `output: "export"` e `trailingSlash: true` geram `out/` com URLs terminadas
+  em `/`, ideais para hospedagem estática.
+- `images.unoptimized: true` é exigido pelo export estático. As imagens devem
+  ser otimizadas antes de entrar em `public/`.
+- O formulário de contato não envia dados para servidor: ele monta uma
+  mensagem e abre o WhatsApp do visitante.
+- Sem analytics e sem cookies na versão atual.

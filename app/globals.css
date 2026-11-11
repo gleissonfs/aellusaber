@@ -1,1 +1,202 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman",
+    serif;
+}
+
+@theme {
+  --color-plum-50: #f7f3fa;
+  --color-plum-100: #ede5f3;
+  --color-plum-200: #dccce8;
+  --color-plum-300: #c3a9d8;
+  --color-plum-400: #a47fc1;
+  --color-plum-500: #8559a6;
+  --color-plum-600: #6d4389;
+  --color-plum-700: #5a3672;
+  --color-plum-800: #482b5b;
+  --color-plum-900: #382149;
+  --color-plum-950: #241530;
+
+  --color-sand-50: #fbf8f3;
+  --color-sand-100: #f5eee3;
+  --color-sand-200: #eadfce;
+  --color-sand-300: #dbc9b0;
+  --color-sand-400: #c8ad8c;
+
+  --color-terracotta-50: #fdf5f0;
+  --color-terracotta-100: #fae8dc;
+  --color-terracotta-200: #f5d0b8;
+  --color-terracotta-300: #edb08d;
+  --color-terracotta-400: #e08b5f;
+  --color-terracotta-500: #cc6b40;
+  --color-terracotta-600: #b3542e;
+  --color-terracotta-700: #954127;
+  --color-terracotta-800: #793627;
+  --color-terracotta-900: #642f23;
+
+  --color-sage-50: #f3f5f1;
+  --color-sage-100: #e6eae1;
+  --color-sage-200: #cdd6c5;
+  --color-sage-300: #a9ba9c;
+  --color-sage-400: #829a73;
+  --color-sage-500: #647d56;
+  --color-sage-600: #4e6343;
+  --color-sage-700: #3f4f37;
+  --color-sage-800: #35422f;
+
+  --color-ink: #241f1a;
+  --color-muted: #6b6259;
+
+  --shadow-soft: 0 24px 70px -32px rgb(36 21 48 / 0.35);
+  --shadow-card: 0 18px 50px -30px rgb(36 21 48 / 0.3);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-sand-50);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-terracotta-500);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta-500);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-plum-950);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-terracotta-700);
+  }
+
+  .prose-aellu {
+    color: var(--color-muted);
+    line-height: 1.8;
+  }
+
+  .prose-aellu h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.6rem;
+  }
+
+  .prose-aellu h3 {
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  .prose-aellu p,
+  .prose-aellu ul,
+  .prose-aellu ol {
+    margin-bottom: 1rem;
+  }
+
+  .prose-aellu ul {
+    list-style: disc;
+    padding-left: 1.35rem;
+  }
+
+  .prose-aellu a {
+    color: var(--color-terracotta-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .bg-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgb(56 33 73 / 0.14) 1px,
+      transparent 0
+    );
+    background-size: 22px 22px;
+  }
+
+  .bg-grid-light {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgb(251 248 243 / 0.18) 1px,
+      transparent 0
+    );
+    background-size: 24px 24px;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-fade-up-slow {
+    animation: fade-up 0.9s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
