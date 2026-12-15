@@ -63,6 +63,7 @@ Antes da publicação oficial, revise os itens abaixo e altere `demo` para
 O número atual é `553732150139` (`(37) 3215-0139`), no formato de telefone
 fixo. Se o atendimento for por celular, o número provavelmente precisa do
 dígito `9`: `5537932150139`. Atualize em `content/site.ts`.
+> As mensagens serão enviadas pelo link https://wa.me/<número>
 
 ## Deploy na Cloudflare Pages
 
