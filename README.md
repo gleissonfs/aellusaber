@@ -1,4 +1,4 @@
-# Aellu — site institucional
+# Aellu Saber — site institucional
 
 Site institucional da Aellu (Saúde e Saber), escola de formação continuada para
 psicólogos. Construído com Next.js 16 (App Router), TypeScript e Tailwind CSS
